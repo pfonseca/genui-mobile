@@ -1,0 +1,37 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.flutter-version
+
+# FVM (machine-local symlink; the pin lives in .fvmrc)
+.fvm/
+
+# Android
+android/local.properties
+android/.gradle/
+android/key.properties
+*.jks
+*.keystore
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Secrets — keys live in the server's environment, never in the repo
+.env
+.env.*
+*.env
+!/.env.example
+google-services.json
+GoogleService-Info.plist
+
+# OS / editor
+.DS_Store
+.idea/
+*.log

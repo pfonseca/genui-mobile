@@ -1,0 +1,30 @@
+{
+  "title": "Closing laps",
+  "subtitle": "Gap to the leader at the flag, and the run that built it",
+  "badge": "laps 49-58",
+  "panels": [
+    {
+      "component": "GapChart",
+      "props": {
+        "lap": 58
+      }
+    },
+    {
+      "component": "PaceChart",
+      "props": {
+        "drivers": "81,3,12,63",
+        "fromLap": 49,
+        "toLap": 58
+      }
+    },
+    {
+      "component": "WeatherStrip",
+      "props": {}
+    }
+  ],
+  "trace": [
+    "the question is about the end of the race",
+    "gaps first, then who was quickest when it mattered",
+    "conditions frame the last stint"
+  ]
+}

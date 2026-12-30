@@ -1,0 +1,28 @@
+{
+  "title": "Session overview",
+  "subtitle": "Result, circuit and conditions",
+  "badge": "start here",
+  "panels": [
+    {
+      "component": "StandingsList",
+      "props": {
+        "limit": 6
+      }
+    },
+    {
+      "component": "TrackMap",
+      "props": {
+        "showCorners": true
+      }
+    },
+    {
+      "component": "WeatherStrip",
+      "props": {}
+    }
+  ],
+  "trace": [
+    "no specific question: show the result first",
+    "then where it happened",
+    "then the conditions it happened in"
+  ]
+}

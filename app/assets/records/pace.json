@@ -1,0 +1,34 @@
+{
+  "title": "Race pace",
+  "subtitle": "Median clean lap for the top four, and the run of laps behind it",
+  "badge": "pace check",
+  "panels": [
+    {
+      "component": "StatTile",
+      "props": {
+        "label": "Mean of paces",
+        "value": "Top 4",
+        "sub": "median clean lap, pit-out laps removed"
+      }
+    },
+    {
+      "component": "PaceChart",
+      "props": {
+        "drivers": "3,81,12,63",
+        "fromLap": 2,
+        "toLap": 58
+      }
+    },
+    {
+      "component": "StandingsList",
+      "props": {
+        "limit": 5
+      }
+    }
+  ],
+  "trace": [
+    "pace is a chart, not a sentence",
+    "top four finishers",
+    "delta-to-fastest beats raw lap times"
+  ]
+}

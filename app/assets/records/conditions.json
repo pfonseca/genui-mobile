@@ -1,0 +1,30 @@
+{
+  "title": "Conditions",
+  "subtitle": "Track and air temperature across the session",
+  "badge": "weather",
+  "panels": [
+    {
+      "component": "WeatherStrip",
+      "props": {}
+    },
+    {
+      "component": "TrackMap",
+      "props": {
+        "showCorners": true
+      }
+    },
+    {
+      "component": "StatTile",
+      "props": {
+        "label": "Rain",
+        "value": "None",
+        "sub": "from the session weather feed"
+      }
+    }
+  ],
+  "trace": [
+    "conditions are mostly a number, one panel is enough",
+    "the map gives the layout context",
+    "rain decides everything, so it gets its own tile"
+  ]
+}
