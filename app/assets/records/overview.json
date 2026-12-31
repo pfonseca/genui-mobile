@@ -1,23 +1,39 @@
 {
-  "title": "Session overview",
-  "subtitle": "Result, circuit and conditions",
-  "badge": "start here",
-  "panels": [
+  "components": [
     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        "title",
+        "subtitle",
+        "p0",
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Session overview"
+    },
+    {
+      "id": "subtitle",
+      "component": "Text",
+      "text": "Result, circuit and conditions"
+    },
+    {
+      "id": "p0",
       "component": "StandingsList",
-      "props": {
-        "limit": 6
-      }
+      "limit": 6
     },
     {
+      "id": "p1",
       "component": "TrackMap",
-      "props": {
-        "showCorners": true
-      }
+      "showCorners": true
     },
     {
-      "component": "WeatherStrip",
-      "props": {}
+      "id": "p2",
+      "component": "WeatherStrip"
     }
   ],
   "trace": [
