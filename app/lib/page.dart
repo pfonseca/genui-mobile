@@ -4,7 +4,7 @@ import 'package:a2ui_flutter/basic_catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'agent/agent.dart';
-import 'agent/answer.dart';
+import 'agent/contract.dart';
 import 'session.dart';
 import 'surface/catalog.dart';
 
@@ -35,10 +35,9 @@ class _GenPageState extends State<GenPage> {
   late final MessageProcessor<ComponentImplementation> _processor;
   final _controller = TextEditingController();
   SurfaceModel<ComponentImplementation>? _surface;
-  Answer? _answer;
+  SurfacePlan? _plan;
   String? _error;
   bool _busy = false;
-  int _version = 0;
 
   @override
   void initState() {
@@ -69,14 +68,19 @@ class _GenPageState extends State<GenPage> {
     });
 
     try {
-      final answer = await widget.agent.ask(trimmed, widget.session);
+      final plan = await widget.agent.ask(trimmed, widget.session);
       if (!mounted) return;
-      if (answer.panels.isEmpty) {
-        throw const FormatException('the agent returned a screen with no panels I can render');
+      if (plan.isEmpty) {
+        throw FormatException(
+          'the agent returned nothing the catalog can render'
+          '${plan.dropped.isEmpty ? '' : ' (${plan.dropped.take(2).join('; ')})'}',
+        );
       }
-      _processor.processMessages(AnswerSpec.messages(answer, version: ++_version));
+      // The plan carries ready-made A2UI messages with a freshly minted surface
+      // id, so the page no longer builds or versions them.
+      _processor.processMessages(plan.messages);
       setState(() {
-        _answer = answer;
+        _plan = plan;
         _busy = false;
         // Clear the box: leaving the previous question in it invites the next
         // one to be typed on top of it.
@@ -250,7 +254,7 @@ class _GenPageState extends State<GenPage> {
   );
 
   Widget _footer(BuildContext context, ColorScheme scheme) {
-    final answer = _answer;
+    final answer = _plan;
     if (answer == null) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

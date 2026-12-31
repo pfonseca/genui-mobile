@@ -88,19 +88,25 @@ scripts/record.sh             record a model response into assets/records/
 scripts/                      (fixture fetch lives in the sibling race-lab repo)
 ```
 
-## Tests — 10, all keyless
+## Tests — 13, all keyless
 
 `fvm flutter test`:
 
-- the recorded agent answers every suggested question, and says it's a replay
-- an unknown question still gets a screen (closest recording, then overview)
-- the validator drops unknown components, non-map props, non-list panels — and
-  never throws on a malformed answer
-- the spec broadcasts the catalog id the package registers (pinned against
-  `basicCatalog().id`)
-- every child id resolves and is a valid UAX #31 identifier
-- every driver selector resolves against the committed fixture
-- every component the recordings use exists in the catalog
+- **nesting survives**: `Card` around a panel, `Row` of two tiles, single-child
+  `child:` refs intact end to end
+- unknown components, bad ids and duplicates never reach the frame
+- props outside a component's allow-list are stripped — no `color`, no
+  `fontSize`, no `catalogId` of the model's choosing
+- a cycle, a dangling child and a second-parent reference are cut from the
+  parent list instead of throwing
+- no root, or a tree deeper than 8 levels, produces no screen rather than a
+  broken one
+- an unknown driver number drops the panel; unknown numbers inside a known list
+  are trimmed; lap numbers are clamped to the race; a non-numeric lap drops the
+  panel
+- every plan mints a new surface id
+- every recording plans into a renderable screen with **nothing dropped**, and
+  the undercut recording is genuinely nested
 
 ## What this is not
 

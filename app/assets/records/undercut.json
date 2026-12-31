@@ -1,41 +1,47 @@
 {
-  "title": "Undercut check",
-  "subtitle": "Did the stop buy track position or hand it over?",
-  "badge": "strategy",
-  "panels": [
+  "components": [
     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        "title",
+        "card",
+        "stints",
+        "laps"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Undercut check \u2014 PIA vs VER, lap 34"
+    },
+    {
+      "id": "card",
+      "component": "Card",
+      "child": "verdict"
+    },
+    {
+      "id": "verdict",
       "component": "VerdictCard",
-      "props": {
-        "title": "Verdict",
-        "body": "The stop only pays if the out-lap beats the rival's in-lap by more than the pit loss at this circuit. The stint ribbon and the laps around the stop show whether it did.",
-        "worked": false
-      }
+      "title": "It did not work",
+      "body": "The stop cost more than the fresh tyre returned over the next three laps.",
+      "worked": false
     },
     {
+      "id": "stints",
       "component": "StintRibbon",
-      "props": {
-        "drivers": "81,3"
-      }
+      "drivers": "81,3"
     },
     {
+      "id": "laps",
       "component": "PaceChart",
-      "props": {
-        "drivers": "81,3",
-        "fromLap": 26,
-        "toLap": 44
-      }
-    },
-    {
-      "component": "StatTile",
-      "props": {
-        "label": "Pit loss here",
-        "value": "22.7s",
-        "sub": "track position bought back by the out-lap"
-      }
+      "drivers": "81,3",
+      "fromLap": 26,
+      "toLap": 44
     }
   ],
   "trace": [
-    "a verdict panel first, then the evidence",
+    "verdict first, inside a card so it reads as one statement",
     "stints explain the shape",
     "only the laps around the hole matter"
   ]

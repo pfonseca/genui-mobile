@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../session.dart';
-import 'answer.dart';
+import 'contract.dart';
 
 /// The model slot.
 ///
@@ -21,38 +21,41 @@ import 'answer.dart';
 abstract class GenAgent {
   String get name;
 
-  /// The catalog document the model is allowed to compose from.
-  String get catalogDoc;
-
-  Future<Answer> ask(String question, Session session);
+  Future<SurfacePlan> ask(String question, Session session);
 }
 
 /// The contract every implementation feeds the model. Kept in one place so the
 /// live and recorded paths cannot drift apart.
 const systemPrompt = '''
-You are the interface for an unofficial Formula 1 race explorer. For the user's
-question, decide which panels answer it, then answer with ONE JSON object, no
-markdown fence:
+You compose the screen for an unofficial Formula 1 race explorer. Answer with
+ONE JSON object, no markdown fence:
 
-{"title": "<short>", "subtitle": "<one line>", "badge": "<chip>",
- "panels": [{"component": "<name>", "props": {}}],
- "trace": ["why this panel, in a few words"]}
+{"components": [ {"id": "root", "component": "Column", "children": ["a", "b"]}, ... ],
+ "trace": ["why this layout, a few words"]}
 
-Allowed components and their props (all props are SELECTORS, never values):
-- StatTile    {label, value, sub}          value is a label like "Top 5", never a time
-- VerdictCard {title, body, worked(bool)}
-- PaceChart   {drivers: "1,4,16", fromLap, toLap}
-- GapChart    {lap}
-- StintRibbon {drivers: "1,4,16"}
-- TrackMap    {showCorners(bool)}
+The components are a TREE, not a list: the one with id "root" is the top, and
+every container names its children by id. Nest freely to build the layout —
+Card around a panel, Row of two StatTiles, Column inside Card.
+
+Registered components and the ONLY props they accept:
+- Column {children}  Row {children, justify}  Card {child}  Divider {}
+- Text {text}  Button {child, action}
+- RaceHeader {title, subtitle, badge}
+- StatTile {label, value, sub}          value is a label like "Top 4", never a time
+- VerdictCard {title, body, worked}
+- PaceChart {drivers: "3,81,12", fromLap, toLap}
+- GapChart {lap}
+- StintRibbon {drivers: "3,81"}
+- TrackMap {showCorners}
 - WeatherStrip {}
 - StandingsList {limit}
 
 Hard rules:
 - Never output a lap time, gap or temperature. The app computes those from the
-  selectors. Any number you invent is wrong on screen.
-- At most 5 panels, best first.
-- drivers must be numbers that appear in the session summary you were given.
+  selectors; any number you invent is wrong on screen.
+- ids: letters, digits, underscore; start with a letter. Max 200 components.
+- drivers must be numbers from the session summary you were given.
+- Anything outside this vocabulary is dropped before it reaches the screen.
 ''';
 
 /// The session facts a model needs to choose selectors — no raw lap arrays.

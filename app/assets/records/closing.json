@@ -1,25 +1,41 @@
 {
-  "title": "Closing laps",
-  "subtitle": "Gap to the leader at the flag, and the run that built it",
-  "badge": "laps 49-58",
-  "panels": [
+  "components": [
     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        "title",
+        "subtitle",
+        "p0",
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Closing laps"
+    },
+    {
+      "id": "subtitle",
+      "component": "Text",
+      "text": "Gap to the leader at the flag, and the run that built it"
+    },
+    {
+      "id": "p0",
       "component": "GapChart",
-      "props": {
-        "lap": 58
-      }
+      "lap": 58
     },
     {
+      "id": "p1",
       "component": "PaceChart",
-      "props": {
-        "drivers": "81,3,12,63",
-        "fromLap": 49,
-        "toLap": 58
-      }
+      "drivers": "81,3,12,63",
+      "fromLap": 49,
+      "toLap": 58
     },
     {
-      "component": "WeatherStrip",
-      "props": {}
+      "id": "p2",
+      "component": "WeatherStrip"
     }
   ],
   "trace": [
